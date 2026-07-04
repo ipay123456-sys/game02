@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>誰是部落守護者？太魯閣族語互動遊戲</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for tribal elements & UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for friendly rounded text -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fcf8f2;
+        }
+        .tribal-pattern {
+            background-image: repeating-linear-gradient(45deg, #e74c3c 0px, #e74c3c 10px, #ffffff 10px, #ffffff 20px, #2c3e50 20px, #2c3e50 30px, #ffffff 30px, #ffffff 40px);
+            background-size: 80px 80px;
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+    <!-- 頂部傳統編織紋路裝飾條 -->
+    <div class="h-4 tribal-pattern w-full shadow-md"></div>
+
+    <!-- 主遊戲容器 -->
+    <main class="container mx-auto px-4 py-6 flex-grow flex flex-col items-center max-w-4xl">
+        
+        <!-- 標題與老師歡迎語 -->
+        <header class="text-center mb-6 w-full">
+            <span class="inline-block bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full mb-2 border border-red-200">
+                <i class="fa-solid fa-feather-pointed mr-1"></i> 太魯閣語第一階第 5 課《Kuyuh ka yami》
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-red-600 tracking-wide flex justify-center items-center gap-2">
+                <span>🎮 誰是部落守護者？</span>
+            </h1>
+            <p class="text-sm text-amber-800 mt-1 font-medium">Malu su hug! 跟著風趣的老師一起變身「身分小達人」！</p>
+        </header>
+
+        <!-- 遊戲主區塊 -->
+        <div class="w-full bg-white rounded-3xl shadow-xl border-4 border-amber-500 overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+            
+            <!-- 左側：情境插圖/文化探索區 -->
+            <div class="w-full md:w-1/2 bg-amber-50 p-6 flex flex-col items-center justify-between border-b-4 md:border-b-0 md:border-r-4 border-amber-500 relative">
+                
+                <div class="w-full flex justify-between items-center mb-2">
+                    <span class="text-xs bg-amber-200 text-amber-900 font-bold px-2 py-1 rounded-lg">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i> 點擊裝備看秘密
+                    </span>
+                    <span id="score-badge" class="text-xs bg-red-600 text-white font-bold px-2.5 py-1 rounded-full">
+                        能量值: 0 XP
+                    </span>
+                </div>
+
+                <!-- 畫布/SVG 區域 -->
+                <div class="relative w-full aspect-square max-w-[320px] bg-emerald-800/10 rounded-2xl border-2 border-dashed border-emerald-600 flex items-center justify-center p-4 overflow-hidden">
+                    
+                    <!-- 1. 男獵人 SVG -->
+                    <svg id="svg-hunter" class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 背景山林 -->
+                        <path d="M20 180 L60 120 L100 180 Z" fill="#2d6a4f" opacity="0.6"/>
+                        <path d="M90 180 L140 100 L190 180 Z" fill="#1b4332" opacity="0.7"/>
+                        <!-- 獵人身體/衣服 -->
+                        <rect x="75" y="100" width="50" height="70" rx="10" fill="#eaeaea" />
+                        <!-- towrah 紅胸帶 -->
+                        <path d="M75 110 L125 150 L125 160 L75 120 Z" fill="#e63946" />
+                        <path d="M125 110 L75 150 L75 160 L125 120 Z" fill="#e63946" />
+                        <circle cx="100" cy="135" r="8" fill="#ffffff" stroke="#e63946" stroke-width="2"/>
+                        <!-- 脖子與頭部 -->
+                        <rect x="90" y="85" width="20" height="20" fill="#ffd166" />
+                        <circle cx="100" cy="70" r="22" fill="#ffd166" />
+                        <!-- 頭飾 -->
+                        <path d="M75 55 Q100 40 125 55" stroke="#e63946" stroke-width="6" stroke-linecap="round" />
+                        <!-- 眼睛嘴巴 -->
+                        <circle cx="92" cy="68" r="2.5" fill="#1d3557" />
+                        <circle cx="108" cy="68" r="2.5" fill="#1d3557" />
+                        <path d="M93 78 Q100 85 107 78" stroke="#1d3557" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- waqit 山豬獠牙項鍊 -->
+                        <path d="M85 96 C85 110, 115 110, 115 96" stroke="#f1faee" stroke-width="4" stroke-linecap="round" />
+                        <path d="M82 92 L87 100" stroke="#f1faee" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M118 92 L113 100" stroke="#f1faee" stroke-width="3" stroke-linecap="round"/>
+                        <!-- pucing 蕃刀 (背在腰間) -->
+                        <rect x="60" y="130" width="12" height="40" rx="3" fill="#a8dadc" stroke="#457b9d" stroke-width="2" transform="rotate(-15, 60, 130)" />
+                        <rect x="58" y="120" width="6" height="15" rx="1" fill="#1d3557" transform="rotate(-15, 58, 120)" />
+                        <!-- 雙腳 -->
+                        <rect x="83" y="170" width="10" height="15" fill="#ffd166" />
+                        <rect x="107" y="170" width="10" height="15" fill="#ffd166" />
+                    </svg>
+
+                    <!-- 2. 女織女 SVG (預設隱藏) -->
+                    <svg id="svg-weaver" class="w-full h-full hidden" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 背景家屋 -->
+                        <path d="M10 180 L10 120 L100 60 L190 120 L190 180 Z" fill="#8c6239" opacity="0.2"/>
+                        <!-- 織女身體/衣服 -->
+                        <rect x="75" y="100" width="50" height="70" rx="10" fill="#ffffff" stroke="#e63946" stroke-width="2" />
+                        <!-- pdgit 菱形紋編織衣 -->
+                        <path d="M85 110 L100 125 L115 110 L100 95 Z" fill="#e63946" opacity="0.8"/>
+                        <path d="M85 140 L100 155 L115 140 L100 125 Z" fill="#1d3557" opacity="0.8"/>
+                        <path d="M70 125 L85 140 L100 125 L85 110 Z" fill="#457b9d" opacity="0.8"/>
+                        <path d="M100 125 L115 140 L130 125 L115 110 Z" fill="#457b9d" opacity="0.8"/>
+                        <!-- 頭部 -->
+                        <rect x="90" y="85" width="20" height="20" fill="#ffd166" />
+                        <circle cx="100" cy="70" r="22" fill="#ffd166" />
+                        <!-- 頭部傳統髮帶 -->
+                        <path d="M76 60 Q100 50 124 60" stroke="#1d3557" stroke-width="5" stroke-linecap="round" />
+                        <!-- 眼睛嘴巴 -->
+                        <circle cx="92" cy="68" r="2.5" fill="#1d3557" />
+                        <circle cx="108" cy="68" r="2.5" fill="#1d3557" />
+                        <path d="M94 77 Q100 82 106 77" stroke="#e63946" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- 織布機 tminun -->
+                        <rect x="60" y="140" width="80" height="15" rx="2" fill="#b1a7a6" />
+                        <line x1="70" y1="120" x2="70" y2="140" stroke="#e63946" stroke-width="2"/>
+                        <line x1="85" y1="115" x2="85" y2="140" stroke="#1d3557" stroke-width="2"/>
+                        <line x1="100" y1="115" x2="100" y2="140" stroke="#457b9d" stroke-width="2"/>
+                        <line x1="115" y1="115" x2="115" y2="140" stroke="#1d3557" stroke-width="2"/>
+                        <line x1="130" y1="120" x2="130" y2="140" stroke="#e63946" stroke-width="2"/>
+                        <!-- 雙手 -->
+                        <circle cx="70" cy="125" r="7" fill="#ffd166" />
+                        <circle cx="130" cy="125" r="7" fill="#ffd166" />
+                    </svg>
+
+                    <!-- 3. 大家/複數 SVG (預設隱藏) -->
+                    <svg id="svg-group" class="w-full h-full hidden" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 複數人物：男 + 女 -->
+                        <!-- 男生 -->
+                        <circle cx="70" cy="80" r="18" fill="#ffd166" />
+                        <rect x="50" y="105" width="40" height="60" rx="8" fill="#e63946" />
+                        <path d="M50 115 L90 145" stroke="#ffffff" stroke-width="3"/>
+                        <!-- 女生 -->
+                        <circle cx="130" cy="80" r="18" fill="#ffd166" />
+                        <rect x="110" y="105" width="40" height="60" rx="8" fill="#1d3557" />
+                        <path d="M110 145 L150 115" stroke="#ffffff" stroke-width="3"/>
+                        <!-- 牽手/團結 -->
+                        <rect x="85" y="125" width="30" height="10" rx="5" fill="#ffd166" />
+                        <!-- 營火 -->
+                        <path d="M90 175 L110 165 M110 175 L90 165" stroke="#8c6239" stroke-width="6" stroke-linecap="round"/>
+                        <polygon points="100,150 90,170 110,170" fill="#f4a261"/>
+                        <polygon points="100,155 95,170 105,170" fill="#e76f51"/>
+                    </svg>
+
+                    <!-- 互動點點 (Hotspots) - 會根據當前題目顯示/隱藏 -->
+                    <!-- 獵人裝備點 -->
+                    <button onclick="showInfo('pucing')" class="hotspot hunter-hotspot absolute bottom-[55px] left-[70px] w-6 h-6 bg-red-600/90 text-white rounded-full flex items-center justify-center font-bold text-xs animate-bounce shadow-lg focus:outline-none">
+                        !
+                    </button>
+                    <button onclick="showInfo('waqit')" class="hotspot hunter-hotspot absolute top-[115px] left-[110px] w-6 h-6 bg-red-600/90 text-white rounded-full flex items-center justify-center font-bold text-xs animate-bounce shadow-lg focus:outline-none">
+                        !
+                    </button>
+                    <button onclick="showInfo('towrah')" class="hotspot hunter-hotspot absolute top-[140px] left-[75px] w-6 h-6 bg-red-600/90 text-white rounded-full flex items-center justify-center font-bold text-xs animate-bounce shadow-lg focus:outline-none">
+                        !
+                    </button>
+
+                    <!-- 織女裝備點 -->
+                    <button onclick="showInfo('pdgit')" class="hotspot weaver-hotspot hidden absolute top-[120px] left-[105px] w-6 h-6 bg-indigo-600/90 text-white rounded-full flex items-center justify-center font-bold text-xs animate-bounce shadow-lg focus:outline-none">
+                        !
+                    </button>
+                    <button onclick="showInfo('tminun')" class="hotspot weaver-hotspot hidden absolute bottom-[45px] left-[85px] w-6 h-6 bg-indigo-600/90 text-white rounded-full flex items-center justify-center font-bold text-xs animate-bounce shadow-lg focus:outline-none">
+                        !
+                    </button>
+
+                    <!-- 團體點 -->
+                    <button onclick="showInfo('gaya')" class="hotspot group-hotspot hidden absolute top-[130px] left-[90px] w-6 h-6 bg-emerald-600/90 text-white rounded-full flex items-center justify-center font-bold text-xs animate-bounce shadow-lg focus:outline-none">
+                        !
+                    </button>
+                </div>
+
+                <!-- 點擊裝備說明泡泡 -->
+                <div id="info-bubble" class="mt-4 w-full bg-amber-100 border border-amber-300 text-amber-900 rounded-xl p-3 text-xs flex items-start gap-2 min-h-[60px] transition-all duration-300">
+                    <i class="fa-solid fa-lightbulb text-amber-500 text-sm mt-0.5"></i>
+                    <div>
+                        <span class="font-bold text-amber-950 block" id="info-title">試著點點看圖片上的紅色驚嘆號！</span>
+                        <span id="info-desc">尋找太魯閣族戰士與美麗織女的文化秘密吧！</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 右側：對話與作答區 -->
+            <div class="w-full md:w-1/2 p-6 flex flex-col justify-between bg-slate-50">
+                
+                <!-- 老師發問區 -->
+                <div class="mb-4">
+                    <div class="flex items-center gap-3 mb-2">
+                        <!-- 老師大頭貼 -->
+                        <div class="w-12 h-12 rounded-full tribal-pattern border-2 border-red-500 flex items-center justify-center text-white text-xl font-black shadow-inner">
+                            👩‍🏫
+                        </div>
+                        <div>
+                            <span class="font-black text-red-600 text-sm">風趣又熱愛文化的 Mulas 老師</span>
+                            <span class="block text-[10px] text-slate-500">正在用手指著圖卡問你...</span>
+                        </div>
+                    </div>
+                    <!-- 老師的氣泡框 -->
+                    <div class="relative bg-white border-2 border-red-400 rounded-2xl p-4 shadow-sm">
+                        <!-- 三角箭頭 -->
+                        <div class="absolute top-4 -left-2.5 w-4 h-4 bg-white border-l-2 border-b-2 border-red-400 transform rotate-45 hidden md:block"></div>
+                        <p class="text-xl font-bold text-red-700 tracking-wide" id="question-text">
+                            "Kuyuh ka hiya hug?"
+                        </p>
+                        <p class="text-xs text-slate-500 mt-1" id="question-translation">
+                            （翻譯：她是女生嗎？）
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 互動大聲說語音回饋提示（模擬動口） -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-4 flex items-center gap-3">
+                    <button id="mic-btn" onclick="simulateSpeaking()" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-lg shadow-lg btn-bounce focus:outline-none transition-all">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <div class="flex-grow">
+                        <span class="text-xs font-bold text-blue-800 block">📢 任務：請先大聲進行否定回答！</span>
+                        <span class="text-[11px] text-blue-600" id="speak-status">點擊麥克風大聲練習說「Uxay o!」（不是喔！）</span>
+                    </div>
+                </div>
+
+                <!-- 選項區 -->
+                <div class="space-y-3" id="options-container">
+                    <!-- 動態生成選項 -->
+                </div>
+
+                <!-- 老師的叮嚀/知識回饋區 (答對或答錯顯示) -->
+                <div id="feedback-panel" class="hidden mt-4 p-4 rounded-xl border-2 transition-all duration-300">
+                    <div class="flex items-start gap-2">
+                        <span class="text-2xl" id="feedback-icon">🎉</span>
+                        <div>
+                            <h4 class="font-bold text-sm" id="feedback-title">太棒了！</h4>
+                            <p class="text-xs mt-1 leading-relaxed" id="feedback-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 底部控制與下一題 -->
+        <div class="w-full flex justify-between items-center mt-6">
+            <button onclick="restartGame()" class="text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors">
+                <i class="fa-solid fa-rotate-left mr-1"></i> 重新開始
+            </button>
+            <button id="next-btn" onclick="nextQuestion()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-full shadow-lg flex items-center gap-2 btn-bounce transition-all">
+                <span>下一關挑戰</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- 終局/達人證書 Modal -->
+    <div id="certificate-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-lg w-full text-center border-8 border-yellow-400 shadow-2xl relative overflow-hidden">
+            <!-- 裝飾緞帶 -->
+            <div class="absolute top-0 right-0 left-0 h-4 tribal-pattern"></div>
+            
+            <div class="my-6">
+                <span class="text-5xl">🏆</span>
+            </div>
+            <h2 class="text-2xl font-black text-amber-900">太魯閣族身分小達人！</h2>
+            <p class="text-sm text-slate-600 mt-2">恭喜你完成了全部的情境考驗，你已經掌握了太魯閣族最核心的身分辨識智慧！</p>
+            
+            <!-- 證書主體 -->
+            <div class="my-6 p-4 bg-amber-50 rounded-2xl border-2 border-dashed border-amber-300 text-left">
+                <p class="text-xs text-amber-800 font-semibold mb-1">🏅 學習成果紀錄：</p>
+                <ul class="text-xs text-slate-700 space-y-1">
+                    <li>• 認得帶有 <strong>pucing (蕃刀)</strong> 的勇敢 <strong>snaw (男子)</strong></li>
+                    <li>• 認得精通 <strong>tminun (織布)</strong> 的智慧 <strong>kuyuh (女子)</strong></li>
+                    <li>• 熟練運用 <strong>uxay (不是)</strong> 進行堅定反駁</li>
+                </ul>
+            </div>
+
+            <p class="text-lg font-black text-red-600">Mhuway su balay! (真的謝謝你！)</p>
+            <p class="text-xs text-slate-400">祖靈此時此刻正欣慰地看著聰明的你喔！</p>
+
+            <button onclick="closeCertificate()" class="mt-6 w-full bg-red-600 hover:bg-red-700 text-white font-black py-3 rounded-full shadow-lg btn-bounce transition-all">
+                太棒了，再玩一次！
+            </button>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 w-full mt-12">
+        <div class="container mx-auto px-4 text-center space-y-2">
+            <p class="font-bold text-slate-300">🌿 智慧部落・母語傳承 🌿</p>
+            <p>設計參考：太魯閣族語第一階第 5 課《Kuyuh ka yami》</p>
+            <p class="text-[10px] text-slate-600">本互動教材由 Mulas 老師與 AI 魔法助手共同編制，傳承 Gaya 的不滅薪火。</p>
+        </div>
+    </footer>
+
+    <!-- 音效與邏輯控制 Script -->
+    <script>
+        // 1. 遊戲資料庫
+        const questions = [
+            {
+                id: 1,
+                type: 'hunter',
+                question: 'Kuyuh ka hiya hug?',
+                translation: '她是女生嗎？',
+                options: [
+                    { text: 'Hiya, kuyuh ka hiya. (是的，她是女生。)', correct: false },
+                    { text: 'Uxay o, snaw ka hiya. (不是喔，他是男生。)', correct: true },
+                    { text: 'Uxay o, snaw balay ka hiya! (不是喔，他是真正的男子漢！)', correct: true }
+                ],
+                cultureNote: {
+                    title: '⚔️ 誰是守護部落的 snaw (男子漢)？',
+                    desc: '在太魯閣族傳統中，男子需要具備狩獵與禦敵能力。配戴 pucing (蕃刀) 與象徵戰功的 waqit (獵物獠牙)，才是真正受到祖靈認可的 snaw！'
+                }
+            },
+            {
+                id: 2,
+                type: 'weaver',
+                question: 'Snaw ka hiya hug?',
+                translation: '他是男生嗎？',
+                options: [
+                    { text: 'Uxay o, kuyuh ka hiya. (不是喔，她是女生。)', correct: true },
+                    { text: 'Hiya, snaw ka hiya. (是的，他是男生。)', correct: false }
+                ],
+                cultureNote: {
+                    title: '🌀 織布與紋面的 kuyuh (女子) 智慧',
+                    desc: '太魯閣族的女子必須學會 tminun (織布)，能在織品上編織出代表祖靈眼睛的 pdgit (菱形紋)，才能被視為成熟、受人尊敬的 kuyuh，並在彩虹橋那端與祖靈相認。'
+                }
+            },
+            {
+                id: 3,
+                type: 'group',
+                question: 'Yamu ka hiya hug?',
+                translation: '他們是你們嗎？',
+                options: [
+                    { text: 'Uxay o, yami ka hiya. (不是喔，他們是我們。)', correct: true },
+                    { text: 'Hiya, yamu ka hiya. (是的，他們是你們。)', correct: false }
+                ],
+                cultureNote: {
+                    title: '🤝 Yami 與 Yamu 的部落共同體',
+                    desc: '我們稱為 yami，你們稱為 yamu。太魯閣族非常重視團體合作。不論男女，我們 (yami) 都是共同生活在祖靈智慧 (Gaya) 庇護底下的好夥伴！'
+                }
+            }
+        ];
+
+        // 文化部件資訊庫
+        const infoData = {
+            pucing: {
+                title: 'pucing (蕃刀)',
+                desc: '太魯閣族男子的生命。出獵、工作、守護部落都離不開它。它是成年男子的神聖象徵！'
+            },
+            waqit: {
+                title: 'waqit (獵物獠牙)',
+                desc: '英勇的獵人擊敗兇猛山豬後所獲得的戰利品，繞在胸前是勇氣與守護部落的勳章。'
+            },
+            towrah: {
+                title: 'towrah (紅胸帶)',
+                desc: '傳統服飾中交叉在胸前的紅色帶子，象徵著朝氣、力量以及不畏艱難的熱血。'
+            },
+            pdgit: {
+                title: 'pdgit (菱形紋路)',
+                desc: '代表「祖靈的眼睛」(dowriq utux)。象徵祖靈正在看顧著我們，有保佑與警惕不可犯規的含意。'
+            },
+            tminun: {
+                title: 'tminun (織布)',
+                desc: '傳統女性的核心技藝。繁複的經緯線交錯，織出美麗花紋，也織出守護家族的溫暖衣物。'
+            },
+            gaya: {
+                title: 'Gaya (祖靈律法)',
+                desc: '整個部落共同遵守的祖訓與規範。男女各司其職、互相扶持，是維繫部落平衡的重要法則。'
+            }
+        };
+
+        // 2. 遊戲狀態
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let speakPracticed = false;
+
+        // 3. Web Audio 音效合成器 (免除加載音訊檔失敗問題)
+        function playTone(freq, type, duration) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio not supported");
+            }
+        }
+
+        function playCorrectSound() {
+            playTone(523.25, 'sine', 0.15); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.15), 100); // E5
+            setTimeout(() => playTone(783.99, 'sine', 0.3), 200); // G5
+        }
+
+        function playWrongSound() {
+            playTone(293.66, 'sawtooth', 0.2); // D4
+            setTimeout(() => playTone(220.00, 'sawtooth', 0.3), 150); // A3
+        }
+
+        function playMicSound() {
+            playTone(880, 'triangle', 0.1);
+        }
+
+        // 4. 遊戲流程控制
+        function initGame() {
+            currentQuestionIdx = 0;
+            score = 0;
+            speakPracticed = false;
+            document.getElementById('score-badge').innerText = `能量值: ${score} XP`;
+            loadQuestion(currentQuestionIdx);
+        }
+
+        function loadQuestion(idx) {
+            const q = questions[idx];
+            speakPracticed = false;
+
+            // 切換 SVG 顯示
+            document.getElementById('svg-hunter').classList.add('hidden');
+            document.getElementById('svg-weaver').classList.add('hidden');
+            document.getElementById('svg-group').classList.add('hidden');
+            
+            // 隱藏所有 hotspot
+            document.querySelectorAll('.hotspot').forEach(el => el.classList.add('hidden'));
+
+            if (q.type === 'hunter') {
+                document.getElementById('svg-hunter').classList.remove('hidden');
+                document.querySelectorAll('.hunter-hotspot').forEach(el => el.classList.remove('hidden'));
+                updateInfoBubble('pucing'); // 預設導覽
+            } else if (q.type === 'weaver') {
+                document.getElementById('svg-weaver').classList.remove('hidden');
+                document.querySelectorAll('.weaver-hotspot').forEach(el => el.classList.remove('hidden'));
+                updateInfoBubble('pdgit');
+            } else if (q.type === 'group') {
+                document.getElementById('svg-group').classList.remove('hidden');
+                document.querySelectorAll('.group-hotspot').forEach(el => el.classList.remove('hidden'));
+                updateInfoBubble('gaya');
+            }
+
+            // 更新題目文字
+            document.getElementById('question-text').innerText = `"${q.question}"`;
+            document.getElementById('question-translation').innerText = `（翻譯：${q.translation}）`;
+
+            // 重設麥克風按鈕狀態
+            const micBtn = document.getElementById('mic-btn');
+            micBtn.className = "w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center text-lg shadow-lg btn-bounce focus:outline-none transition-all";
+            document.getElementById('speak-status').innerHTML = '點擊麥克風大聲練習說「<strong class="text-blue-900 text-xs">Uxay o!</strong>」（不是喔！）';
+
+            // 隱藏下一題按鈕與回饋區
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('feedback-panel').classList.add('hidden');
+
+            // 生成選項
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white hover:bg-amber-50 active:bg-amber-100 border-2 border-slate-200 hover:border-amber-400 p-3.5 rounded-2xl font-bold text-sm text-slate-700 transition-all flex items-center justify-between shadow-sm btn-bounce focus:outline-none";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <i class="fa-regular fa-circle-check text-slate-300 text-lg"></i>
+                `;
+                btn.onclick = () => selectOption(opt, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // 模擬語音輸入
+        function simulateSpeaking() {
+            playMicSound();
+            const micBtn = document.getElementById('mic-btn');
+            micBtn.className = "w-12 h-12 bg-red-600 text-white rounded-full flex items-center justify-center text-lg shadow-lg animate-pulse focus:outline-none transition-all";
+            document.getElementById('speak-status').innerText = "🗣️ 正在收聽你宏亮的聲音...";
+
+            setTimeout(() => {
+                speakPracticed = true;
+                micBtn.className = "w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center text-lg shadow-lg focus:outline-none transition-all";
+                micBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                document.getElementById('speak-status').innerHTML = "✨ <strong>太棒了！</strong> 祖靈聽到了你自信的「Uxay o!」";
+                playTone(660, 'sine', 0.1);
+            }, 1500);
+        }
+
+        // 選擇答案
+        function selectOption(option, buttonElement) {
+            const q = questions[currentQuestionIdx];
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+
+            // 凍結所有選項按鈕
+            const buttons = document.querySelectorAll('#options-container button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (option.correct) {
+                playCorrectSound();
+                score += speakPracticed ? 150 : 100; // 有大聲說有加分
+                document.getElementById('score-badge').innerText = `能量值: ${score} XP`;
+
+                buttonElement.className = "w-full text-left bg-emerald-50 border-2 border-emerald-500 p-3.5 rounded-2xl font-bold text-sm text-emerald-800 flex items-center justify-between shadow-sm focus:outline-none";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-lg";
+
+                // 顯示風趣老師的回饋
+                feedbackPanel.className = "mt-4 p-4 rounded-xl border-2 bg-emerald-50 border-emerald-200 text-emerald-900 transition-all duration-300";
+                feedbackIcon.innerText = "🎉";
+                feedbackTitle.innerText = "Mhuway su balay!（答得太好啦！）";
+                feedbackText.innerHTML = `<strong>${q.cultureNote.title}</strong><br/>${q.cultureNote.desc}`;
+                
+                if (speakPracticed) {
+                    feedbackText.innerHTML += `<br/><span class="mt-2 inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">🔊 語音大聲說加成 +50 XP！</span>`;
+                }
+
+                // 顯示下一關
+                document.getElementById('next-btn').classList.remove('hidden');
+            } else {
+                playWrongSound();
+                buttonElement.className = "w-full text-left bg-red-50 border-2 border-red-500 p-3.5 rounded-2xl font-bold text-sm text-red-800 flex items-center justify-between shadow-sm focus:outline-none";
+                buttonElement.querySelector('i').className = "fa-solid fa-circle-xmark text-red-600 text-lg";
+
+                feedbackPanel.className = "mt-4 p-4 rounded-xl border-2 bg-red-50 border-red-200 text-red-900 transition-all duration-300";
+                feedbackIcon.innerText = "💡";
+                feedbackTitle.innerText = "老師悄悄話：再仔細看一看！";
+                feedbackText.innerText = "別急別急！先看看圖片中人物的特徵。是獵人帶著刀（pucing）、還是織女正在編織（tminun）呢？再試試看！";
+
+                // 恢復其他正確的按鈕可供再點擊
+                setTimeout(() => {
+                    buttons.forEach(btn => {
+                        if (!btn.classList.contains('bg-red-50')) {
+                            btn.disabled = false;
+                        }
+                    });
+                }, 1000);
+            }
+            feedbackPanel.classList.remove('hidden');
+        }
+
+        // 導覽資訊顯示
+        function showInfo(key) {
+            updateInfoBubble(key);
+            playTone(440, 'triangle', 0.05);
+        }
+
+        function updateInfoBubble(key) {
+            const data = infoData[key];
+            if (data) {
+                document.getElementById('info-title').innerText = data.title;
+                document.getElementById('info-desc').innerText = data.desc;
+            }
+        }
+
+        // 下一題
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < questions.length) {
+                loadQuestion(currentQuestionIdx);
+            } else {
+                // 進入終局證書
+                document.getElementById('certificate-modal').classList.remove('hidden');
+            }
+        }
+
+        function restartGame() {
+            initGame();
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+            initGame();
+        }
+
+        // 初始化執行
+        window.onload = function() {
+            initGame();
+        };
+    </script>
+</body>
+</html>
